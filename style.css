@@ -126,7 +126,7 @@ body.auth .shell { grid-template-columns: minmax(0, 1fr); }
 .area-list li { border-bottom: 1px solid var(--line); }
 .area-list a { display: grid; grid-template-columns: auto minmax(10rem, 15rem) minmax(0, 1fr) auto; align-items: center; gap: 1rem; padding: 1.05rem .4rem; text-decoration: none; transition: background-color .2s var(--ease); }
 .area-list a:hover { background: var(--sunk); }
-.area-list .dot { width: .8rem; height: .8rem; }
+.area-char { width: 64px; height: 64px; display: block; margin-block: -.45rem; }
 .area-name { font-family: var(--font-head); font-weight: 700; font-size: 1.2rem; }
 .area-line { color: var(--ink-soft); }
 .area-list .bi { color: var(--ink-soft); transition: transform .25s var(--ease); }
@@ -136,6 +136,9 @@ body.auth .shell { grid-template-columns: minmax(0, 1fr); }
 
 /* ---------- Página de área ---------- */
 .area-head { padding: 3rem 0 1.5rem; }
+.area-head.has-char { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 2rem; align-content: center; }
+.area-head.has-char > * { grid-column: 1; }
+.area-head.has-char > .area-hero-char { grid-column: 2; grid-row: 1 / span 4; align-self: center; width: 220px; height: 220px; }
 .area-head .kicker .dot { width: .8rem; height: .8rem; }
 .jump { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin-top: 1.25rem; }
 .jump a { color: var(--ink-soft); text-decoration: none; font-weight: 700; padding: .25rem 0; border-bottom: 2px solid transparent; }
@@ -415,6 +418,10 @@ a.lesson-row:hover { background: var(--sunk); }
   .lessons a { grid-template-columns: 1.6rem minmax(0, 1fr); }
   .lesson-time { grid-column: 2; grid-row: auto; }
   .area-head { padding-top: 2rem; }
+  .area-head.has-char { column-gap: .75rem; }
+  .area-head.has-char > .area-hero-char { width: 116px; height: 116px; grid-row: 1 / span 2; }
+  .area-head.has-char > .lead, .area-head.has-char > .jump { grid-column: 1 / -1; }
+  .area-char { width: 56px; height: 56px; grid-row: 1 / span 2; margin-block: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -422,4 +429,7 @@ a.lesson-row:hover { background: var(--sunk); }
   .anim * { animation: none !important; }
   .anim .ui-wire { opacity: 0; }
   .anim .ui-styled, .anim .ux-done, .anim .qa-c1, .anim .qa-c2, .anim .qa-bug, .anim .dt-label, .anim [class*="fe-l"] { opacity: 1; }
+}
+@media (max-width: 360px) {
+  .area-head.has-char > .area-hero-char { width: 84px; height: 84px; }
 }
